@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ventas y Locales | Tu restaurante, café o delivery vende más</title>
+  <meta name="description" content="Ventas y Locales reúne menú digital con QR, pedidos online, delivery, reservas y punto de venta en una sola plataforma para restaurantes, cafés y negocios de comida." />
+  <meta name="theme-color" content="#f2542d" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2542d'/%3E%3Cpath d='M12 6v7a2 2 0 0 1-4 0V6M10 6v20M22 6c-1.8 1.6-3 4.4-3 8h5V6h-2zM21 14v12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Compartir en redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Ventas y Locales" />
+  <meta property="og:title" content="Ventas y Locales | Más pedidos y más ventas para tu local" />
+  <meta property="og:description" content="Menú digital, pedidos online, delivery y punto de venta en una sola plataforma para restaurantes, cafés y delivery." />
+  <meta property="og:image" content="assets/images/hero-pasta.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ventas y Locales | Más pedidos y más ventas para tu local" />
+  <meta name="twitter:description" content="Menú digital con QR, pedidos online, delivery y punto de venta para restaurantes, cafés y delivery." />
+
+  <!-- Tipografías: Fraunces (títulos) + Plus Jakarta Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ===== Sprite de iconos (SVG) ===== -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 2v7a2 2 0 0 1-4 0V2M5 2v20M17 2c-1.8 1.6-3 4.4-3 8h5V2h-2zM18 10v12"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM18 18h3v3h-3z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  </svg>
+
+  <!-- =========================================================
+       A. NAVBAR FIJA
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Ventas y Locales, ir al inicio">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-utensils"/></svg></span>
+        Ventas <span>y</span> Locales
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#sectores">Sectores</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" data-whatsapp-link href="#demo">Solicitar demo</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <svg class="icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         B. HERO
+         ========================================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><strong>Demo</strong> hecha para restaurantes, cafés y delivery</span>
+          <h1 id="hero-title">Tu local vende más, <span class="accent">tú vendes en línea</span>.</h1>
+          <p class="lead">Ventas y Locales reúne tu menú digital, pedidos online, delivery y punto de venta en una sola plataforma. Fácil de usar y lista para tu negocio.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" data-whatsapp-link href="#demo">
+              Solicitar demo
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+
+          <ul class="hero-notes">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> 14 días de prueba gratis</li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> Listo en 48 horas</li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> Sin tarjeta de crédito</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+
+          <div class="phone" role="img" aria-label="Vista previa del menú digital de un restaurante en un celular">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-head">
+                <strong>La Trattoria</strong>
+                <span>Abierto</span>
+              </div>
+              <div class="phone-search">
+                <svg aria-hidden="true"><use href="#i-search"/></svg>
+                Busca en el menú
+              </div>
+              <div class="phone-chips" aria-hidden="true">
+                <span class="active">Todos</span>
+                <span>Platos</span>
+                <span>Bebidas</span>
+              </div>
+
+              <div class="dish-card">
+                <img src="assets/images/hero-pasta.jpg" alt="Plato de pasta con salsa de tomate y albahaca" width="66" height="66" />
+                <div class="dish-info">
+                  <strong>Pasta pomodoro</strong>
+                  <small>Pasta artesanal · Salsa de la casa</small>
+                  <span class="price">$28.900</span>
+                </div>
+                <span class="dish-add" aria-hidden="true">+</span>
+              </div>
+
+              <div class="dish-card">
+                <img src="assets/images/segmento-cafe.jpg" alt="Café latte con arte latte y un croissant" width="66" height="66" loading="lazy" />
+                <div class="dish-info">
+                  <strong>Flat white</strong>
+                  <small>Café de origen · Leche cremosa</small>
+                  <span class="price">$6.500</span>
+                </div>
+                <span class="dish-add" aria-hidden="true">+</span>
+              </div>
+
+              <div class="phone-cart">
+                <span>2 ítems</span>
+                <strong>Ver pedido · $35.400</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-order" aria-hidden="true">
+            <div class="fc-icon"><svg><use href="#i-bag"/></svg></div>
+            <div><strong>Nuevo pedido #1042</strong><small>Delivery · hace 1 min</small></div>
+          </div>
+          <div class="float-card float-sales" aria-hidden="true">
+            <div class="fc-icon"><svg><use href="#i-chart"/></svg></div>
+            <div><strong>+32 % en ventas</strong><small>Comparado con el mes pasado</small></div>
+          </div>
+          <div class="float-card float-qr" aria-hidden="true">
+            <div class="fc-icon"><svg><use href="#i-qr"/></svg></div>
+            <div><strong>Menú con QR</strong><small>Escanea y pide en mesa</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         C. ESTADÍSTICAS
+         ========================================================= -->
+    <section class="stats" aria-label="Resultados de nuestros clientes">
+      <div class="container">
+        <div class="stats-card">
+          <div class="stat">
+            <strong data-count="1200" data-suffix="+">1.200+</strong>
+            <span>locales activos</span>
+          </div>
+          <div class="stat">
+            <strong data-count="38" data-prefix="+" data-suffix="%">+38%</strong>
+            <span>ventas online en 6 meses</span>
+          </div>
+          <div class="stat">
+            <strong data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</strong>
+            <span>valoración de clientes</span>
+          </div>
+          <div class="stat">
+            <strong data-count="24" data-suffix="/7">24/7</strong>
+            <span>soporte humano</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         D. FUNCIONES
+         ========================================================= -->
+    <section class="features" id="funciones" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Funciones</span>
+          <h2 id="features-title">Todo lo que tu local necesita, <span class="accent">en un solo lugar</span></h2>
+          <p>Deja las libretas y las hojas de cálculo. Gestiona ventas, pedidos y clientes desde tu computador o celular.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-brand"><svg aria-hidden="true"><use href="#i-qr"/></svg></div>
+            <h3>Menú digital con QR</h3>
+            <p>Actualiza platos, precios y fotos en segundos. Tus clientes escanean el código y piden sin esperar al mesero.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon tone-green"><svg aria-hidden="true"><use href="#i-bag"/></svg></div>
+            <h3>Pedidos online y delivery</h3>
+            <p>Recibe pedidos desde tu web, WhatsApp y redes. Controla domicilios y recogidas en un solo tablero.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon tone-amber"><svg aria-hidden="true"><use href="#i-card"/></svg></div>
+            <h3>Punto de venta (POS)</h3>
+            <p>Cobra en mostrador y mesa, imprime comandas y cierra caja sin enredos. Todo queda registrado.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-plum"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <h3>Reservas y mesas</h3>
+            <p>Gestiona la disponibilidad, confirma reservas automáticamente y reduce las mesas vacías.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon tone-green"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
+            <h3>Inventario e insumos</h3>
+            <p>Descuenta ingredientes con cada venta y recibe alertas antes de quedarte sin stock.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon tone-brand"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
+            <h3>Reportes de ventas</h3>
+            <p>Mira qué platos venden más, en qué local y a qué hora. Decide con datos, no con suposiciones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         E. SECTORES
+         ========================================================= -->
+    <section class="segments" id="sectores" aria-labelledby="segments-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Sectores</span>
+          <h2 id="segments-title">Hecho para tu tipo de <span class="accent">negocio</span></h2>
+          <p>Configura la plataforma según tu operación. Cada local recibe las herramientas que de verdad usa.</p>
+        </div>
+
+        <div class="segments-grid">
+          <article class="segment-card reveal">
+            <div class="segment-media">
+              <img src="assets/images/hero-pasta.jpg" alt="Plato de pasta servido en un restaurante" width="1024" height="1024" loading="lazy" />
+              <span class="segment-tag">Restaurantes</span>
+            </div>
+            <div class="segment-body">
+              <h3>Restaurantes</h3>
+              <p>Carta digital, control de mesas y comandas que llegan directo a cocina.</p>
+              <ul class="segment-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Comandas en cocina y barra</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Control de mesas y reservas</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Menú actualizable sin reimprimir</li>
+              </ul>
+              <a class="segment-link" data-whatsapp-link data-message="Hola, tengo un restaurante y quiero una demo de Ventas y Locales." href="#demo">
+                Quiero una demo <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="segment-card reveal reveal-delay-1">
+            <div class="segment-media">
+              <img src="assets/images/segmento-cafe.jpg" alt="Café latte con arte latte y un croissant en una mesa de cafetería" width="1184" height="880" loading="lazy" />
+              <span class="segment-tag">Cafés</span>
+            </div>
+            <div class="segment-body">
+              <h3>Cafés</h3>
+              <p>Muestra tu carta, toma pedidos para llevar y fideliza a tus clientes de siempre.</p>
+              <ul class="segment-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pedidos para llevar y recoger</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Programa de puntos y clientes frecuentes</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Combos y promociones del día</li>
+              </ul>
+              <a class="segment-link" data-whatsapp-link data-message="Hola, tengo una cafetería y quiero una demo de Ventas y Locales." href="#demo">
+                Quiero una demo <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="segment-card reveal reveal-delay-2">
+            <div class="segment-media">
+              <img src="assets/images/segmento-delivery.jpg" alt="Hamburguesa gourmet con papas fritas lista para delivery" width="1184" height="880" loading="lazy" />
+              <span class="segment-tag">Delivery</span>
+            </div>
+            <div class="segment-body">
+              <h3>Delivery</h3>
+              <p>Vende por tu propio canal y deja de pagar comisiones altas a terceros.</p>
+              <ul class="segment-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pedidos desde tu web y WhatsApp</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Seguimiento del pedido para el cliente</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Zonas y tarifas de domicilio</li>
+              </ul>
+              <a class="segment-link" data-whatsapp-link data-message="Hola, tengo un negocio de delivery y quiero una demo de Ventas y Locales." href="#demo">
+                Quiero una demo <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         F. CÓMO FUNCIONA
+         ========================================================= -->
+    <section class="how" id="como-funciona" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2 id="how-title">Empieza a vender en <span class="accent">3 pasos</span></h2>
+          <p>No necesitas conocimientos técnicos. Te acompañamos en la instalación y en los primeros pedidos.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Registra tu local</h3>
+            <p>Crea tu cuenta, sube tu carta y define tus horarios. Nuestro equipo te ayuda a dejar todo listo.</p>
+          </article>
+          <article class="step reveal reveal-delay-1">
+            <div class="step-num">2</div>
+            <h3>Comparte tu link y QR</h3>
+            <p>Pon tu menú en redes, mesas y vitrina. Tus clientes piden en segundos desde el celular.</p>
+          </article>
+          <article class="step reveal reveal-delay-2">
+            <div class="step-num">3</div>
+            <h3>Recibe pedidos y vende</h3>
+            <p>Gestiona pedidos, mesas y pagos desde un solo panel en tu computador o celular.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         G. PRECIOS
+         ========================================================= -->
+    <section class="pricing" id="precios" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Precios</span>
+          <h2 id="pricing-title">Planes claros, <span class="accent">sin sorpresas</span></h2>
+          <p>Elige el plan según el tamaño de tu operación. Puedes cambiar o cancelar cuando quieras.</p>
+          <div class="billing-toggle" role="group" aria-label="Forma de facturación">
+            <button type="button" data-billing="monthly" class="active" aria-pressed="true">Mensual</button>
+            <button type="button" data-billing="annual" aria-pressed="false">Anual <span class="save">-20 %</span></button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan reveal">
+            <span class="plan-name">Básico</span>
+            <h3>Para empezar</h3>
+            <p class="plan-desc">Ideal para locales pequeños que quieren digitalizar su carta.</p>
+            <div class="plan-price">
+              <span class="amount" data-monthly="49900" data-annual="39900">$49.900</span>
+              <span class="period">COP / mes</span>
+            </div>
+            <p class="plan-note">Facturado mes a mes. Cancela cuando quieras.</p>
+            <ul class="plan-list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Menú digital con QR</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> 1 local</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pedidos por WhatsApp</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Reportes básicos</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" data-plan="Básico" href="#demo">Elegir Básico</a>
+          </article>
+
+          <article class="plan featured reveal reveal-delay-1">
+            <span class="plan-flag">Más popular</span>
+            <span class="plan-name">Pro</span>
+            <h3>Para crecer</h3>
+            <p class="plan-desc">La opción completa para restaurantes y cafés con más movimiento.</p>
+            <div class="plan-price">
+              <span class="amount" data-monthly="89900" data-annual="71900">$89.900</span>
+              <span class="period">COP / mes</span>
+            </div>
+            <p class="plan-note">Facturado mes a mes. Cancela cuando quieras.</p>
+            <ul class="plan-list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Todo lo del plan Básico</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pedidos online y delivery</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Punto de venta (POS)</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Reservas y mesas</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Hasta 3 locales</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Reportes avanzados</li>
+            </ul>
+            <a class="btn btn-primary btn-block" data-plan="Pro" href="#demo">Elegir Pro</a>
+          </article>
+
+          <article class="plan reveal reveal-delay-2">
+            <span class="plan-name">Delivery 360</span>
+            <h3>Para varios locales</h3>
+            <p class="plan-desc">Para cadenas y negocios de delivery que venden a toda hora.</p>
+            <div class="plan-price">
+              <span class="amount" data-monthly="149900" data-annual="119900">$149.900</span>
+              <span class="period">COP / mes</span>
+            </div>
+            <p class="plan-note">Facturado mes a mes. Cancela cuando quieras.</p>
+            <ul class="plan-list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Todo lo del plan Pro</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Locales ilimitados</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Integración con domicilios</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Campañas y cupones</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Impresión de comandas</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Asesor dedicado</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" data-plan="Delivery 360" href="#demo">Elegir Delivery 360</a>
+          </article>
+        </div>
+
+        <p class="pricing-foot reveal">Todos los planes incluyen instalación guiada, actualizaciones y soporte en español.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         H. TESTIMONIOS
+         ========================================================= -->
+    <section class="testimonials" id="testimonios" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Testimonios</span>
+          <h2 id="testimonials-title">Locales que ya <span class="accent">venden más</span></h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Pasamos de anotar pedidos en papel a tener todo en el celular. Las ventas de delivery subieron un 40 % en dos meses.”</blockquote>
+            <div class="quote-author">
+              <span class="avatar av-1" aria-hidden="true">LM</span>
+              <div><strong>Laura Méndez</strong><small>Dueña de Café Bruma, Medellín</small></div>
+            </div>
+          </article>
+
+          <article class="quote-card reveal reveal-delay-1">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Las comandas llegan directo a cocina y ya no se pierde ningún pedido en horas pico. El equipo lo aprendió a usar en un día.”</blockquote>
+            <div class="quote-author">
+              <span class="avatar av-2" aria-hidden="true">AR</span>
+              <div><strong>Andrés Rojas</strong><small>Chef de La Trattoria, Bogotá</small></div>
+            </div>
+          </article>
+
+          <article class="quote-card reveal reveal-delay-2">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Tengo tres sedes y veo las ventas de todas desde un solo tablero. Me ahorra dos horas de trabajo al día.”</blockquote>
+            <div class="quote-author">
+              <span class="avatar av-3" aria-hidden="true">CT</span>
+              <div><strong>Camila Torres</strong><small>Gerente de Burger Lab, Cali</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         I. PREGUNTAS FRECUENTES
+         ========================================================= -->
+    <section class="faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 id="faq-title">Resolvemos tus <span class="accent">dudas</span></h2>
+        </div>
+
+        <div class="faq-wrap">
+          <details class="faq-item reveal" open>
+            <summary>¿Puedo probar la plataforma antes de pagar? <span class="faq-toggle"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Agendamos una demo con tus propios platos y te damos 14 días de prueba gratis. No necesitas tarjeta de crédito.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Necesito instalar algo en mi computador? <span class="faq-toggle"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <p>No. La plataforma funciona en el navegador de tu computador, tablet o celular. Solo necesitas conexión a internet.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Sirve si solo hago delivery? <span class="faq-toggle"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Puedes usar solo pedidos online y delivery, y activar el punto de venta o las mesas más adelante.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Cuánto tarda la instalación? <span class="faq-toggle"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <p>La mayoría de los locales queda listo en 48 horas. Subimos tu carta, configuramos tus horarios y te capacitamos.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Puedo cambiar de plan o cancelar? <span class="faq-toggle"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Puedes subir o bajar de plan cuando quieras y cancelar sin penalidad. Tus datos siempre son tuyos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         J. CTA FINAL + DEMO
+         ========================================================= -->
+    <section class="cta-section" id="demo" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-copy">
+            <span class="eyebrow">Solicita tu demo</span>
+            <h2 id="cta-title">¿Listo para vender más?</h2>
+            <p>Déjanos tus datos y te mostramos la plataforma con tu propio menú. La demo dura 20 minutos y es gratis.</p>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> Demo personalizada para tu negocio</li>
+              <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> 14 días de prueba sin costo</li>
+              <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg> Acompañamiento en la instalación</li>
+            </ul>
+          </div>
+
+          <form class="demo-form" id="demoForm" novalidate>
+            <h3>Agenda tu demo</h3>
+            <p>Te respondemos en menos de 24 horas.</p>
+
+            <div class="field">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" placeholder="Ej.: Laura Méndez" autocomplete="name" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="ciudad">Ciudad</label>
+                <input id="ciudad" name="ciudad" type="text" placeholder="Ej.: Bogotá" autocomplete="address-level2" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="negocio">Tipo de negocio</label>
+              <select id="negocio" name="negocio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="Restaurante">Restaurante</option>
+                <option value="Café">Café</option>
+                <option value="Delivery">Delivery</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              Solicitar demo
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form-note">Al enviar, se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <svg aria-hidden="true"><use href="#i-check-circle"/></svg>
+              <span></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       K. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Ventas y Locales, ir al inicio">
+            <span class="brand-mark"><svg aria-hidden="true"><use href="#i-utensils"/></svg></span>
+            Ventas <span>y</span> Locales
+          </a>
+          <p>La plataforma que ayuda a restaurantes, cafés y negocios de delivery a vender más y trabajar con menos desorden.</p>
+          <div class="socials" aria-label="Redes sociales">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Producto</h4>
+          <ul>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sectores</h4>
+          <ul>
+            <li><a data-whatsapp-link data-message="Hola, tengo un restaurante y quiero una demo de Ventas y Locales." href="#sectores">Restaurantes</a></li>
+            <li><a data-whatsapp-link data-message="Hola, tengo una cafetería y quiero una demo de Ventas y Locales." href="#sectores">Cafés</a></li>
+            <li><a data-whatsapp-link data-message="Hola, tengo un negocio de delivery y quiero una demo de Ventas y Locales." href="#sectores">Delivery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a data-whatsapp-link href="#demo">WhatsApp: +57 300 123 4567</a></li>
+            <li><a href="mailto:hola@ventasylocales.com">hola@ventasylocales.com</a></li>
+            <li><a href="#demo">Agendar una demo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Ventas y Locales. Demo de landing page.</span>
+        <span>Hecho con cariño para la gastronomía.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-float" data-whatsapp-link href="#demo" aria-label="Escríbenos por WhatsApp">
+    <svg aria-hidden="true"><use href="#i-chat"/></svg>
+    <span>Escríbenos</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
