@@ -91,7 +91,7 @@ function initBillingToggle() {
   const notes = document.querySelectorAll(".plan-note");
   if (!billingButtons.length) return;
 
-  const formatPrice = (value) => "$" + value.toLocaleString("es-CO");
+  const formatPrice = (value) => "$" + value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
   const setBilling = (mode) => {
     billingButtons.forEach((btn) => {
